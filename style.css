@@ -46,6 +46,7 @@ h1 .scribble{z-index:0}
 .lede{font-size:clamp(21px,5.6vw,27px);line-height:1.4;color:var(--soft);font-weight:600;max-width:24ch;margin-bottom:28px}
 .ctas{display:flex;flex-wrap:wrap;gap:14px}
 .hosted{font-family:var(--hand);font-size:28px;color:var(--soft);margin:22px 0 0;transform:rotate(-2deg);display:inline-block}
+.only-for{font-family:var(--hand);font-weight:600;font-size:27px;line-height:1.2;color:var(--ink);margin:18px 0 0 4px;transform:rotate(-1.5deg);transform-origin:left center}
 .hero-art{width:100%;max-width:520px;height:auto;justify-self:center;overflow:visible}
 .doodle-label{font-family:var(--hand);font-size:30px;fill:var(--ink);font-weight:600}
 .doodle-label.sm{font-size:20px}
@@ -153,6 +154,7 @@ h1 .scribble{z-index:0}
 .tagline{font-family:var(--hand);font-size:clamp(24px,6.4vw,30px);color:var(--soft);margin:0 0 6px;transform:rotate(-1.5deg)}
 .sign{display:inline-flex;align-items:center;gap:8px;font-family:var(--round);font-weight:600;color:var(--ink);margin:0}
 .sign .brand-face{width:30px;height:30px}
+.disclaim{font-size:14px;line-height:1.4;color:var(--soft);margin:14px auto 0;max-width:34em}
 
 @media (min-width:760px){
   body{font-size:19px}
