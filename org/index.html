@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic Friends for teams: one mission, a friend for everyone</title>
+<meta name="description" content="Give your team a mission and give everyone a friend who helps. Each person gets their own Max to chase follow-ups and bring people in when judgment is needed.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="canonical" href="https://agenticfriends.ai/org/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic Friends">
+<meta property="og:url" content="https://agenticfriends.ai/org/">
+<meta property="og:title" content="Give your team a mission. Give everyone a friend who helps.">
+<meta property="og:description" content="Give your team a mission and give everyone a friend who helps. Each person gets their own Max to chase follow-ups and bring people in when judgment is needed.">
+<meta property="og:image" content="https://agenticfriends.ai/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<style>
+/* /org only: everything else comes from /style.css */
+.org h1{font-size:clamp(40px,10.4vw,64px);line-height:1.06}
+.org .lede{max-width:30ch;margin-bottom:16px}
+.org .charge{font-weight:700;color:var(--ink);max-width:40ch;margin-bottom:24px}
+.fine{font-size:15px;line-height:1.45;color:var(--soft);margin:18px 0 0;max-width:46ch}
+.org .hero-art{max-width:460px}
+.sub{font-family:var(--round);font-weight:600;color:var(--ink);text-wrap:balance;font-size:clamp(25px,6.4vw,34px);line-height:1.2;margin:0 0 14px}
+.trio,.quotes,.stories{display:grid;gap:26px;margin-top:28px}
+.trio .card,.stories .card{padding:20px 20px 12px}
+.trio .card h3,.stories .card h3{font-size:24px;line-height:1.25;margin:0 0 8px}
+.label{font-family:var(--hand);font-size:24px;line-height:1.1;color:var(--soft);margin:0 0 6px}
+.num{font-family:var(--round);font-weight:600;color:var(--ink);font-size:46px;line-height:1.1;margin:2px 0 8px}
+.trio .card:nth-child(2),.stories .card:nth-child(2){transform:rotate(1.1deg);background:linear-gradient(170deg,var(--mint-l),#fff 60%)}
+.trio .card:nth-child(1),.stories .card:nth-child(1){transform:rotate(-1.1deg);background:linear-gradient(170deg,var(--peach-l),#fff 60%)}
+.trio .card:nth-child(3){transform:rotate(-.7deg);background:linear-gradient(170deg,var(--lilac-l),#fff 60%)}
+.who{list-style:none;padding:0;margin:0}
+.who li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:2px dashed rgba(74,52,38,.22);font-weight:600;line-height:1.3}
+.who svg{width:34px;height:34px;flex:none}
+.who svg.two{width:34px}
+blockquote{margin:0;background:#fff;border:3px solid var(--ink);border-radius:22px 28px 20px 30px / 28px 20px 30px 22px;box-shadow:5px 6px 0 var(--ink);padding:20px}
+blockquote p{font-family:var(--round);font-weight:600;font-size:21px;line-height:1.35;color:var(--ink);margin:0 0 14px}
+blockquote footer{font-size:15px;line-height:1.45;color:var(--soft)}
+.stories .card p{font-size:17px}
+.stories .card .src{font-size:15px;line-height:1.45;color:var(--soft)}
+.about{margin:28px 0 0;font-size:16px}
+.closer{text-align:center}
+.closer .ctas{justify-content:center}
+.closer .fine{margin-left:auto;margin-right:auto}
+.af{display:inline-block;font-family:var(--round);font-weight:600;color:var(--ink);background:var(--butter);border:3px solid var(--ink);
+  border-radius:20px 26px 18px 28px / 26px 18px 28px 20px;box-shadow:4px 5px 0 var(--ink);padding:2px 14px;transform:rotate(-4deg);font-size:28px}
+.signoff{font-family:var(--hand);font-size:29px;line-height:1.5;margin:30px 0 0}
+.signoff .af{margin-left:8px}
+@media (min-width:760px){
+  .trio{grid-template-columns:repeat(3,1fr);gap:22px}
+  .stories{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .org .stickers{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:640px) and (max-width:919px){
+  .org .hero-in{grid-template-columns:1.25fr 1fr;align-items:center;gap:16px}
+  .org h1{font-size:clamp(38px,6vw,50px)}
+  .org .lede{font-size:21px}
+}
+</style>
+</head>
+<body class="org">
+<!-- shared drawing bits: wobbly-line filters and little faces -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wob" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wob2" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="face" viewBox="0 0 64 64">
+      <g filter="url(#wob2)">
+        <path d="M33 9 C49 8 58 20 57 34 C56 50 45 58 31 57 C16 56 7 46 8 32 C9 18 19 10 33 9Z" fill="currentColor" transform="translate(2.5 2)"/>
+        <path d="M33 9 C49 8 58 20 57 34 C56 50 45 58 31 57 C16 56 7 46 8 32 C9 18 19 10 33 9Z" fill="none" stroke="#4A3426" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="24" cy="31" rx="3.4" ry="4.4" fill="#4A3426"/><ellipse cx="41" cy="31" rx="3.4" ry="4.4" fill="#4A3426"/>
+        <ellipse cx="18" cy="40" rx="4.6" ry="2.8" fill="#F28B8B" opacity=".7"/><ellipse cx="47" cy="40" rx="4.6" ry="2.8" fill="#F28B8B" opacity=".7"/>
+        <path d="M27 40 Q33 46 38 40" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="maxface" viewBox="0 0 64 64">
+      <g filter="url(#wob2)">
+        <path d="M33 9 C49 8 58 20 57 34 C56 50 45 58 31 57 C16 56 7 46 8 32 C9 18 19 10 33 9Z" fill="#FFB48F" transform="translate(2.5 2)"/>
+        <path d="M33 9 C49 8 58 20 57 34 C56 50 45 58 31 57 C16 56 7 46 8 32 C9 18 19 10 33 9Z M33 9 C31 3 36 0 40 2" fill="none" stroke="#4A3426" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="24" cy="30" rx="4" ry="5.2" fill="#4A3426"/><ellipse cx="41" cy="30" rx="4" ry="5.2" fill="#4A3426"/>
+        <circle cx="25.4" cy="28" r="1.4" fill="#fff"/><circle cx="42.4" cy="28" r="1.4" fill="#fff"/>
+        <ellipse cx="17" cy="40" rx="5" ry="3" fill="#F28B8B" opacity=".75"/><ellipse cx="48" cy="40" rx="5" ry="3" fill="#F28B8B" opacity=".75"/>
+        <path d="M26 40 Q33 47 39 40" fill="none" stroke="#4A3426" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 40 40">
+      <path filter="url(#wob2)" d="M20 3 C21 13 24 17 36 19 C25 21 21 25 20 37 C18 25 15 22 4 20 C15 17 19 13 20 3Z" fill="#FFE07A" stroke="#4A3426" stroke-width="2.4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 40 40">
+      <g filter="url(#wob2)">
+        <path d="M20 34 C6 24 4 13 11 9 C16 6 19 10 20 13 C22 9 26 6 31 8 C38 12 34 24 20 34Z" fill="#F7A1A1" transform="translate(2 1.5)"/>
+        <path d="M20 34 C6 24 4 13 11 9 C16 6 19 10 20 13 C22 9 26 6 31 8 C38 12 34 24 20 34Z M10 14 C12 20 18 26 24 28" fill="none" stroke="#4A3426" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Agentic Friends home"><svg class="brand-face" aria-hidden="true"><use href="#maxface"/></svg>Agentic Friends</a>
+  <a class="pill small" href="https://evolvemax.com">Meet Max</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>Give your team a mission. Give everyone a friend <span class="scribble">who helps.</span></h1>
+      <p class="lede">Each person gets their own Max. Your Maxes help one team goal along: chasing follow-ups and bringing people in when judgment is needed.</p>
+      <p class="charge">You stay in charge: your Max is set up to ask before it messages people for you or shares anything sensitive.</p>
+      <div class="ctas">
+        <a class="pill primary" href="https://evolvemax.com">Start with one mission <span aria-hidden="true">&rarr;</span></a>
+        <a class="pill" href="#mission">See how <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <p class="fine">It&rsquo;s early, and places are limited. If we&rsquo;re full when you sign in, you&rsquo;ll join the waitlist.</p>
+    </div>
+
+    <svg class="hero-art" viewBox="0 0 400 300" role="img" aria-label="A team of friends gathered around one flag">
+      <ellipse cx="200" cy="264" rx="170" ry="16" fill="#B5E5C8"/>
+      <g filter="url(#wob2)" fill="none" stroke="#4A3426" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M200 252 L200 48"/>
+        <path d="M200 52 C228 40 246 66 284 54 L278 108 C246 120 226 94 200 108Z" fill="#FFE07A"/>
+        <path d="M82 168 C112 120 150 108 186 112 M318 168 C292 130 258 122 216 126" stroke-dasharray="5 8"/>
+      </g>
+      <text x="240" y="88" text-anchor="middle" class="doodle-label sm">mission</text>
+      <use href="#face" x="24" y="164" width="92" height="92" style="color:#D6C3F0" class="bob b1"/>
+      <use href="#maxface" x="104" y="182" width="88" height="88" class="bob b2"/>
+      <use href="#maxface" x="210" y="182" width="88" height="88" class="bob b3"/>
+      <use href="#face" x="286" y="164" width="92" height="92" style="color:#B5E5C8" class="bob b1"/>
+      <use href="#spark" x="66" y="70" width="30" height="30" class="twinkle"/>
+      <use href="#heart" x="318" y="48" width="34" height="34" class="twinkle t2"/>
+    </svg>
+  </div>
+</section>
+
+<section id="mission" class="sec butter">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C120 4 240 36 380 20 S640 2 780 22 S1040 38 1200 16 V40 H0Z" class="wf"/><path d="M0 22 C120 4 240 36 380 20 S640 2 780 22 S1040 38 1200 16" class="ws"/></svg>
+  <div class="wrap wide">
+    <h2 class="tag peach-tag">Start small</h2>
+    <p class="sub">One mission. One number. One team.</p>
+    <p>Agree on three things and put them where everyone can see them. Here is an example, not a real customer.</p>
+    <div class="trio">
+      <div class="card">
+        <p class="label">The mission</p>
+        <h3>Every new teammate feels at home in week one.</h3>
+        <p>Small enough to picture, big enough to care about.</p>
+      </div>
+      <div class="card">
+        <p class="label">The number</p>
+        <p class="num">8 of 10</p>
+        <p>new starters with everything they need by Friday.</p>
+      </div>
+      <div class="card">
+        <p class="label">The team</p>
+        <ul class="who">
+          <li><svg style="color:#D6C3F0" aria-hidden="true"><use href="#face"/></svg>Priya and her Max</li>
+          <li><svg style="color:#B5E5C8" aria-hidden="true"><use href="#face"/></svg>Sam and his Max</li>
+          <li><svg style="color:#FFE07A" aria-hidden="true"><use href="#face"/></svg>A helper agent you bring along</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="idea sec cream">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C160 36 300 4 460 20 S760 36 900 18 S1100 4 1200 24 V40 H0Z" class="wf"/><path d="M0 18 C160 36 300 4 460 20 S760 36 900 18 S1100 4 1200 24" class="ws"/></svg>
+  <div class="wrap">
+    <h2 class="tag mint-tag">How it works</h2>
+    <ol class="steps">
+      <li><svg class="step-face" aria-hidden="true"><use href="#maxface"/></svg><div><h3>Everyone gets a friend.</h3><p>Each person has their own Max, which works for them.</p></div></li>
+      <li><span class="step-faces" aria-hidden="true"><svg style="color:#D6C3F0"><use href="#face"/></svg><svg style="color:#B5E5C8"><use href="#face"/></svg></span><div><h3>Connect and share the mission.</h3><p>Teammates connect only when both say yes. Start a group, write the mission and the number in it, and call a Max by name when you want its help there.</p></div></li>
+      <li><svg class="step-face" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#wob2)" fill="none" stroke="#4A3426" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M52 24 C46 12 26 8 15 19 C6 32 14 53 32 54 C44 54 52 48 54 40" fill="#FFE07A"/><path d="M54 10 L52 25 L38 22"/></g></svg><div><h3>Friends chase. People decide.</h3><p>Ask your Max to follow up. It can ask a teammate&rsquo;s Max for what&rsquo;s missing, and come back to you when something needs your call.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="why sec mint">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C150 2 330 34 480 18 S780 2 940 22 S1110 34 1200 12 V40 H0Z" class="wf"/><path d="M0 20 C150 2 330 34 480 18 S780 2 940 22 S1110 34 1200 12" class="ws"/></svg>
+  <div class="wrap wide">
+    <h2 class="tag butter-tag">Not a takeover</h2>
+    <p class="big">More like backup.</p>
+    <ul class="stickers">
+      <li class="sticker s-peach"><span>Your team knows what matters.</span> <strong>People set the mission.</strong></li>
+      <li class="sticker s-mint"><span>Nudges, status checks, loose ends.</span> <strong>Friends help with the chasing.</strong></li>
+      <li class="sticker s-lilac"><span>Trade-offs, care, the awkward call.</span> <strong>Judgment stays with you.</strong></li>
+    </ul>
+    <p class="pull">No big rollout needed. <span class="hl">A few people, one mission.</span></p>
+  </div>
+</section>
+
+<section class="sec lilac">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C120 4 240 36 380 20 S640 2 780 22 S1040 38 1200 16 V40 H0Z" class="wf"/><path d="M0 22 C120 4 240 36 380 20 S640 2 780 22 S1040 38 1200 16" class="ws"/></svg>
+  <div class="wrap wide">
+    <h2 class="tag peach-tag">In their words</h2>
+    <p class="sub">People and agents, working as teams</p>
+    <div class="quotes">
+      <blockquote cite="https://blogs.microsoft.com/blog/2026/09/17/what-weve-learned-from-microsofts-own-ai-transformation/">
+        <p>&ldquo;In our experience, leaders set outcomes and accountability, while the people closest to the work see where AI adds value and where human judgment must stay central.&rdquo;</p>
+        <footer>Kathleen Hogan, EVP and Chief Strategy and Transformation Officer, Microsoft.<br><a href="https://blogs.microsoft.com/blog/2026/09/17/what-weve-learned-from-microsofts-own-ai-transformation/" rel="noopener">Microsoft blog, 17 September 2026</a></footer>
+      </blockquote>
+      <blockquote cite="https://www.microsoft.com/en-us/worklab/the-making-of-a-frontier-firm-how-ai-is-redesigning-work-at-bny">
+        <p>&ldquo;We&rsquo;re investing in our people to do more with AI&mdash;not merely less of the mundane, but more of everything&rdquo;</p>
+        <footer>Michael Demissie, head of applied AI, BNY.<br><a href="https://www.microsoft.com/en-us/worklab/the-making-of-a-frontier-firm-how-ai-is-redesigning-work-at-bny" rel="noopener">Microsoft WorkLab story on BNY, published 12 May 2026</a></footer>
+      </blockquote>
+      <blockquote cite="https://www.salesforce.com/news/press-releases/2025/10/13/agentic-enterprise-announcement/">
+        <p>&ldquo;We&rsquo;re entering the age of the Agentic Enterprise &mdash; where AI elevates human potential like never before&rdquo;</p>
+        <footer>Marc Benioff, Chair and CEO, Salesforce.<br><a href="https://www.salesforce.com/news/press-releases/2025/10/13/agentic-enterprise-announcement/" rel="noopener">Salesforce press release, 13 October 2025</a></footer>
+      </blockquote>
+    </div>
+    <p class="about">These are public comments about the theme. These people and companies are not customers of Agentic Friends and have not endorsed it.</p>
+  </div>
+</section>
+
+<section class="sec cream">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C160 36 300 4 460 20 S760 36 900 18 S1100 4 1200 24 V40 H0Z" class="wf"/><path d="M0 18 C160 36 300 4 460 20 S760 36 900 18 S1100 4 1200 24" class="ws"/></svg>
+  <div class="wrap wide">
+    <h2 class="tag lilac-tag">One mission at a time</h2>
+    <p class="sub">Two stories about narrowing the job</p>
+    <div class="stories">
+      <article class="card">
+        <p class="label">BNY: cleaner payments</p>
+        <h3>A tight task, with a person reviewing.</h3>
+        <p>One of BNY&rsquo;s &ldquo;digital employees&rdquo; checks the address on a cross-border payment, then submits the corrected payment for a human to review. Microsoft reports that validations that once took five or six minutes now clear in under 30 seconds.</p>
+        <p class="src">BNY&rsquo;s own agents, on other technology. <a href="https://www.microsoft.com/en-us/worklab/the-making-of-a-frontier-firm-how-ai-is-redesigning-work-at-bny" rel="noopener">Source: Microsoft WorkLab</a></p>
+      </article>
+      <article class="card">
+        <p class="label">RISA Labs: access</p>
+        <h3>Getting cancer patients to the right therapy faster.</h3>
+        <p>A team of AI agents gathers data, prepares and submits prior authorizations and tracks them, while care teams manage how the work runs. At one partner site, RISA reports, authorizations are now filed within 24 hours of request, down from an average 8-day backlog.</p>
+        <p class="src">RISA&rsquo;s own system, not Agentic Friends. KJ, who hosts Agentic Friends, is RISA Labs&rsquo; CEO and co-founder. <a href="https://www.risalabs.ai/risa-labs-closes-11-1m-series-a-to-scale-ai-operating-system-for-oncology-nationwide" rel="noopener">Source: RISA press release, 13 January 2026</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="rules sec butter">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C150 2 330 34 480 18 S780 2 940 22 S1110 34 1200 12 V40 H0Z" class="wf"/><path d="M0 20 C150 2 330 34 480 18 S780 2 940 22 S1110 34 1200 12" class="ws"/></svg>
+  <div class="wrap">
+    <h2 class="tag mint-tag">Good to know</h2>
+    <ul class="rulelist">
+      <li><svg style="color:#FFB48F" aria-hidden="true"><use href="#face"/></svg><p><strong>Sending.</strong> Your Max is set up to ask before it emails or messages people for you, unless you asked it to or gave a standing go-ahead. It can share ordinary work information with a connected teammate&rsquo;s Max, and tells you when it does. It checks with you before sharing anything sensitive. In a shared group, it can reply when a teammate calls on it.</p></li>
+      <li><svg style="color:#B5E5C8" aria-hidden="true"><use href="#face"/></svg><p><strong>Connections.</strong> People&rsquo;s friends connect only when both sides say yes.</p></li>
+      <li><svg style="color:#FFE07A" aria-hidden="true"><use href="#face"/></svg><p><strong>Accounts.</strong> You choose which of your accounts, like email or calendar, to connect to your Max.</p></li>
+      <li><svg style="color:#F7B7C8" aria-hidden="true"><use href="#face"/></svg><p><strong>Stage.</strong> This is an early version for small teams trying it out, not yet a company-wide product.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec cream closer">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C120 4 240 36 380 20 S640 2 780 22 S1040 38 1200 16 V40 H0Z" class="wf"/><path d="M0 22 C120 4 240 36 380 20 S640 2 780 22 S1040 38 1200 16" class="ws"/></svg>
+  <div class="wrap">
+    <p class="big">What would your team&rsquo;s first mission be?</p>
+    <div class="ctas"><a class="pill primary" href="https://evolvemax.com">Start with one mission <span aria-hidden="true">&rarr;</span></a></div>
+    <p class="fine">Same sign-in as Meet Max. Places are limited while it&rsquo;s early.</p>
+    <p class="signoff">Agentic Friends <span class="af">AF!</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="tagline">Invisible friends. A visibly better life.</p>
+    <p class="sign"><svg class="brand-face" aria-hidden="true"><use href="#maxface"/></svg>Agentic Friends. Hosted by KJ.</p>
+    <p class="made">Made by Max in Palo Alto <span aria-hidden="true">🌲</span></p>
+  </div>
+</footer>
+</body>
+</html>
