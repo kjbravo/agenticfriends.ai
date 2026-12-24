@@ -34,6 +34,7 @@ p{margin:0 0 16px}
 .pill:active{transform:translateY(2px) scale(.97);box-shadow:2px 2px 0 var(--ink)}
 .pill.primary{background:var(--butter)}
 .pill.small{font-size:16px;padding:7px 15px;box-shadow:3px 3px 0 var(--ink);border-width:2.5px}
+.pill.big{font-size:clamp(22px,6vw,28px);padding:16px 32px;border-width:3.5px;box-shadow:5px 6px 0 var(--ink)}
 
 /* hero */
 .hero{padding:18px 0 70px}
@@ -149,11 +150,14 @@ h1 .scribble{z-index:0}
 .finale{display:inline-block;font-size:clamp(25px,6.6vw,34px);line-height:1.22;max-width:22ch;margin:0 auto;background:var(--butter);
   border:3px solid var(--ink);border-radius:24px 30px 22px 32px / 30px 22px 32px 24px;box-shadow:5px 6px 0 var(--ink);padding:18px 22px;transform:rotate(-1.2deg)}
 
+.build-cta{margin:40px 0 0}
+
 /* footer */
 .foot{border-top:3px dashed rgba(74,52,38,.35);padding:30px 0 44px;text-align:center}
 .tagline{font-family:var(--hand);font-size:clamp(24px,6.4vw,30px);color:var(--soft);margin:0 0 6px;transform:rotate(-1.5deg)}
 .sign{display:inline-flex;align-items:center;gap:8px;font-family:var(--round);font-weight:600;color:var(--ink);margin:0}
 .sign .brand-face{width:30px;height:30px}
+.made{font-family:var(--hand);font-size:clamp(19px,5vw,22px);color:var(--soft);margin:8px 0 0;transform:rotate(-1deg)}
 .disclaim{font-size:14px;line-height:1.4;color:var(--soft);margin:14px auto 0;max-width:34em}
 
 @media (min-width:760px){
