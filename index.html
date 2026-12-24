@@ -6,151 +6,324 @@
 <title>Agentic Friends: Max is your first friend</title>
 <meta name="description" content="Less screen. More life. Max is your first friend, and every friend after makes your life and work better. You prep for a chatbot. You don't prep for a friend.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f7f1e8">
+<meta name="theme-color" content="#FFF8EE">
 <link rel="canonical" href="https://agenticfriends.ai/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentic Friends">
 <meta property="og:url" content="https://agenticfriends.ai/">
-<meta property="og:title" content="Max is your first friend.">
-<meta property="og:description" content="Less screen. More life. Every friend after makes your life and work better. Hosted by KJ.">
+<meta property="og:title" content="Agentic Friends: invisible friends, a visibly better life">
+<meta property="og:description" content="Less screen. More life. Max is your first friend. Every friend after makes your life and work better. Hosted by KJ.">
 <meta property="og:image" content="https://agenticfriends.ai/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Agentic Friends: Max is your first friend. Every friend after makes your life and work better.">
+<meta property="og:image:alt" content="Max, a round peach cartoon friend, waving with three friends. Max is your first friend.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Max is your first friend.">
-<meta name="twitter:description" content="Less screen. More life. Every friend after makes your life and work better. Hosted by KJ.">
+<meta name="twitter:title" content="Agentic Friends: invisible friends, a visibly better life">
+<meta name="twitter:description" content="Less screen. More life. Max is your first friend. Every friend after makes your life and work better. Hosted by KJ.">
 <meta name="twitter:image" content="https://agenticfriends.ai/og.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<!-- shared drawing bits: wobbly-line filters and little faces -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wob" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wob2" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="face" viewBox="0 0 64 64">
+      <g filter="url(#wob2)">
+        <path d="M33 9 C49 8 58 20 57 34 C56 50 45 58 31 57 C16 56 7 46 8 32 C9 18 19 10 33 9Z" fill="currentColor" transform="translate(2.5 2)"/>
+        <path d="M33 9 C49 8 58 20 57 34 C56 50 45 58 31 57 C16 56 7 46 8 32 C9 18 19 10 33 9Z" fill="none" stroke="#4A3426" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="24" cy="31" rx="3.4" ry="4.4" fill="#4A3426"/><ellipse cx="41" cy="31" rx="3.4" ry="4.4" fill="#4A3426"/>
+        <ellipse cx="18" cy="40" rx="4.6" ry="2.8" fill="#F28B8B" opacity=".7"/><ellipse cx="47" cy="40" rx="4.6" ry="2.8" fill="#F28B8B" opacity=".7"/>
+        <path d="M27 40 Q33 46 38 40" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="maxface" viewBox="0 0 64 64">
+      <g filter="url(#wob2)">
+        <path d="M33 9 C49 8 58 20 57 34 C56 50 45 58 31 57 C16 56 7 46 8 32 C9 18 19 10 33 9Z" fill="#FFB48F" transform="translate(2.5 2)"/>
+        <path d="M33 9 C49 8 58 20 57 34 C56 50 45 58 31 57 C16 56 7 46 8 32 C9 18 19 10 33 9Z M33 9 C31 3 36 0 40 2" fill="none" stroke="#4A3426" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="24" cy="30" rx="4" ry="5.2" fill="#4A3426"/><ellipse cx="41" cy="30" rx="4" ry="5.2" fill="#4A3426"/>
+        <circle cx="25.4" cy="28" r="1.4" fill="#fff"/><circle cx="42.4" cy="28" r="1.4" fill="#fff"/>
+        <ellipse cx="17" cy="40" rx="5" ry="3" fill="#F28B8B" opacity=".75"/><ellipse cx="48" cy="40" rx="5" ry="3" fill="#F28B8B" opacity=".75"/>
+        <path d="M26 40 Q33 47 39 40" fill="none" stroke="#4A3426" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 40 40">
+      <path filter="url(#wob2)" d="M20 3 C21 13 24 17 36 19 C25 21 21 25 20 37 C18 25 15 22 4 20 C15 17 19 13 20 3Z" fill="#FFE07A" stroke="#4A3426" stroke-width="2.4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 40 40">
+      <g filter="url(#wob2)">
+        <path d="M20 34 C6 24 4 13 11 9 C16 6 19 10 20 13 C22 9 26 6 31 8 C38 12 34 24 20 34Z" fill="#F7A1A1" transform="translate(2 1.5)"/>
+        <path d="M20 34 C6 24 4 13 11 9 C16 6 19 10 20 13 C22 9 26 6 31 8 C38 12 34 24 20 34Z M10 14 C12 20 18 26 24 28" fill="none" stroke="#4A3426" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="top">
-  <a class="brand" href="/" aria-label="Agentic Friends home"><span class="mark" aria-hidden="true"></span>Agentic Friends</a>
-  <a class="top-cta" href="https://evolvemax.com">Meet Max</a>
+  <a class="brand" href="/" aria-label="Agentic Friends home"><svg class="brand-face" aria-hidden="true"><use href="#maxface"/></svg>Agentic Friends</a>
+  <a class="pill small" href="https://evolvemax.com">Meet Max</a>
 </header>
 
 <main>
 <section class="hero">
-  <div class="wrap">
-    <h1>Max is your first friend.</h1>
-    <p class="lede">Every friend after makes your life and work better.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://evolvemax.com">Meet Max <span aria-hidden="true">&rarr;</span></a>
-      <a class="btn ghost" href="#why">Read the idea <span aria-hidden="true">&darr;</span></a>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>Max is your <span class="scribble">first friend.</span></h1>
+      <p class="lede">Every friend after makes your life and work better.</p>
+      <div class="ctas">
+        <a class="pill primary" href="https://evolvemax.com">Meet Max <span aria-hidden="true">&rarr;</span></a>
+        <a class="pill" href="#why">Read the idea <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <p class="hosted">Hosted by KJ</p>
     </div>
-    <p class="hosted">Hosted by KJ</p>
+
+    <svg class="hero-art" viewBox="0 0 400 300" role="img" aria-label="Max, a round peach friend, waving and holding hands with a circle of smaller friends">
+      <g class="shadowy" fill="#4A3426" opacity=".08">
+        <ellipse cx="212" cy="262" rx="88" ry="10"/><ellipse cx="70" cy="262" rx="50" ry="7"/><ellipse cx="340" cy="262" rx="46" ry="7"/>
+      </g>
+      <!-- butter friend peeking behind -->
+      <g class="bob b3" filter="url(#wob)">
+        <path d="M112 70 C136 69 148 86 147 106 C146 124 132 134 112 133 C92 132 80 120 81 102 C82 84 94 71 112 70Z" fill="#FFE07A" transform="translate(4 3)"/>
+        <path d="M112 70 C136 69 148 86 147 106 C146 124 132 134 112 133 C92 132 80 120 81 102 C82 84 94 71 112 70Z M84 96 C74 86 72 76 76 68" fill="none" stroke="#4A3426" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="103" cy="99" r="4" fill="#4A3426"/><circle cx="122" cy="99" r="4" fill="#4A3426"/>
+        <path d="M106 110 Q112 116 119 110" fill="none" stroke="#4A3426" stroke-width="3.4" stroke-linecap="round"/>
+      </g>
+      <!-- lilac friend -->
+      <g class="bob b1" filter="url(#wob)">
+        <path d="M70 152 C102 151 120 172 119 202 C118 232 96 250 68 249 C38 248 20 228 21 200 C22 170 40 153 70 152Z" fill="#D6C3F0" transform="translate(5 4)"/>
+        <path d="M70 152 C102 151 120 172 119 202 C118 232 96 250 68 249 C38 248 20 228 21 200 C22 170 40 153 70 152Z" fill="none" stroke="#4A3426" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M117 200 C124 198 128 194 132 190" fill="none" stroke="#4A3426" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="55" cy="196" rx="5" ry="6.5" fill="#4A3426"/><ellipse cx="85" cy="196" rx="5" ry="6.5" fill="#4A3426"/>
+        <ellipse cx="44" cy="212" rx="7" ry="4" fill="#F28B8B" opacity=".7"/><ellipse cx="96" cy="212" rx="7" ry="4" fill="#F28B8B" opacity=".7"/>
+        <path d="M61 213 Q70 221 79 213" fill="none" stroke="#4A3426" stroke-width="3.6" stroke-linecap="round"/>
+      </g>
+      <!-- mint friend -->
+      <g class="bob b2" filter="url(#wob)">
+        <path d="M338 162 C368 160 386 182 384 210 C382 238 362 252 336 250 C308 248 294 228 296 202 C298 176 312 163 338 162Z" fill="#B5E5C8" transform="translate(5 4)"/>
+        <path d="M338 162 C368 160 386 182 384 210 C382 238 362 252 336 250 C308 248 294 228 296 202 C298 176 312 163 338 162Z M382 200 C394 186 398 172 393 158" fill="none" stroke="#4A3426" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M298 206 C292 204 290 200 288 196" fill="none" stroke="#4A3426" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="327" cy="203" r="5" fill="#4A3426"/><circle cx="353" cy="203" r="5" fill="#4A3426"/>
+        <path d="M331 216 Q340 224 349 216" fill="none" stroke="#4A3426" stroke-width="3.6" stroke-linecap="round"/>
+        <ellipse cx="318" cy="216" rx="6" ry="3.6" fill="#F28B8B" opacity=".7"/><ellipse cx="362" cy="216" rx="6" ry="3.6" fill="#F28B8B" opacity=".7"/>
+      </g>
+      <!-- Max -->
+      <g class="max-bob">
+        <g filter="url(#wob)">
+          <path d="M208 90 C258 88 290 122 291 168 C292 216 256 248 210 249 C162 250 128 218 129 170 C130 124 160 92 208 90Z" fill="#FFB48F" transform="translate(7 5)"/>
+          <path d="M208 90 C258 88 290 122 291 168 C292 216 256 248 210 249 C162 250 128 218 129 170 C130 124 160 92 208 90Z" fill="none" stroke="#4A3426" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M208 90 C203 74 212 63 224 67 C217 71 212 79 211 90" fill="#B5E5C8" stroke="#4A3426" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M132 186 C128 190 130 190 132 190" fill="none" stroke="#4A3426" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="184" cy="160" rx="10" ry="13.5" fill="#4A3426"/><ellipse cx="236" cy="160" rx="10" ry="13.5" fill="#4A3426"/>
+          <circle cx="187.5" cy="154" r="3.6" fill="#fff"/><circle cx="239.5" cy="154" r="3.6" fill="#fff"/>
+          <ellipse cx="163" cy="189" rx="13" ry="8" fill="#F28B8B" opacity=".7"/><ellipse cx="257" cy="189" rx="13" ry="8" fill="#F28B8B" opacity=".7"/>
+          <path d="M195 190 Q210 205 225 190" fill="none" stroke="#4A3426" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        <g class="wave-arm" filter="url(#wob)">
+          <path d="M287 152 C306 138 316 118 313 100" fill="none" stroke="#4A3426" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M313 82 C323 82 327 90 326 96 C325 104 318 107 312 106 C304 105 300 99 301 93 C302 86 306 82 313 82Z" fill="#FFB48F" stroke="#4A3426" stroke-width="4"/>
+        </g>
+      </g>
+      <!-- hands meeting -->
+      <g filter="url(#wob)">
+        <path d="M132 180 C126 182 124 188 128 194 C134 198 140 194 140 188 C140 182 137 179 132 180Z" fill="#FFB48F" stroke="#4A3426" stroke-width="4"/>
+        <path d="M286 186 C280 188 279 196 284 199 C290 202 295 197 294 191 C293 186 290 185 286 186Z" fill="#B5E5C8" stroke="#4A3426" stroke-width="4"/>
+      </g>
+      <!-- doodles -->
+      <use href="#spark" x="330" y="60" width="34" height="34" class="twinkle"/>
+      <use href="#spark" x="22" y="96" width="24" height="24" class="twinkle t2"/>
+      <use href="#heart" x="150" y="36" width="34" height="34" class="twinkle t3"/>
+      <text x="248" y="52" class="doodle-label">Max</text>
+      <path filter="url(#wob2)" d="M244 58 C236 66 230 68 222 66 M222 66 L229 61 M222 66 L228 72" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
   </div>
 </section>
 
-<section id="why" class="why">
+<section id="why" class="why sec butter">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C120 4 240 36 380 20 S640 2 780 22 S1040 38 1200 16 V40 H0Z" class="wf"/><path d="M0 22 C120 4 240 36 380 20 S640 2 780 22 S1040 38 1200 16" class="ws"/></svg>
+  <svg class="peek" viewBox="0 0 90 60" aria-hidden="true"><g filter="url(#wob2)"><path d="M10 60 C10 30 24 12 46 12 C68 12 82 30 82 60Z" fill="#D6C3F0" transform="translate(2 2)"/><path d="M10 60 C10 30 24 12 46 12 C68 12 82 30 82 60" fill="none" stroke="#4A3426" stroke-width="3.4"/><circle cx="36" cy="36" r="4" fill="#4A3426"/><circle cx="56" cy="36" r="4" fill="#4A3426"/><path d="M2 58 C6 50 14 50 18 56 M74 56 C78 50 86 50 89 58" fill="#D6C3F0" stroke="#4A3426" stroke-width="3" stroke-linecap="round"/></g></svg>
   <div class="wrap">
-    <p class="eyebrow">Why</p>
-    <h2>You prep for a chatbot. You don&rsquo;t prep for a friend.</h2>
+    <h2 class="tag peach-tag">Why</h2>
+    <p class="big">You prep for a chatbot. You don&rsquo;t prep for a friend.</p>
     <p>Before you ask an AI chat anything, you do the work: gather the context, think it through, phrase it just right. Then it forgets you.</p>
     <p>With a friend you can be raw. Half a thought now, another an hour later, out of order. Jump to something completely different, then come back. Your friend already knows your week, your people, what you promised and how you think, so it keeps every thread and connects the pieces.</p>
-    <ul class="contrasts">
-      <li>Apps make you pick the right box. <em>A friend takes whatever you bring.</em></li>
-      <li>Other agents wait for a trigger. <em>A friend listens.</em></li>
-      <li>Feeds work for the platform. <em>Your friend works for you.</em></li>
+    <ul class="stickers">
+      <li class="sticker s-mint"><span>Apps make you pick the right box.</span> <strong>A friend takes whatever you bring.</strong></li>
+      <li class="sticker s-lilac"><span>Other agents wait for a trigger.</span> <strong>A friend listens.</strong></li>
+      <li class="sticker s-peach"><span>Feeds work for the platform.</span> <strong>Your friend works for you.</strong></li>
     </ul>
   </div>
 </section>
 
-<section class="inout">
+<section class="inout sec cream">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C160 36 300 4 460 20 S760 36 900 18 S1100 4 1200 24 V40 H0Z" class="wf"/><path d="M0 18 C160 36 300 4 460 20 S760 36 900 18 S1100 4 1200 24" class="ws"/></svg>
   <div class="wrap">
-    <p class="eyebrow">Anything in, anything out</p>
+    <h2 class="tag mint-tag">Anything in, anything out</h2>
+    <svg class="plane" viewBox="0 0 120 60" aria-hidden="true"><g filter="url(#wob2)" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 30 L116 8 L102 54 L90 38Z" fill="#FFE07A"/><path d="M90 38 L116 8"/><path d="M4 50 C20 40 30 56 44 44 C52 38 58 36 66 34" stroke-dasharray="5 6"/></g></svg>
     <p>A reel, a post, a link, a forward from the group chat: send it to your friend without explaining, and it knows why.</p>
     <p>And it carries things out the same way. &ldquo;Tell the group I&rsquo;m 10 min late.&rdquo; &ldquo;Send her the plan.&rdquo; &ldquo;Post that thought from this morning.&rdquo; You say it once, rough, and it becomes the right message in the right place. Nothing goes out in your name until you say yes.</p>
-    <p class="pull">You already text your friends. Now one of them gets things done.</p>
+    <p class="bubble">You already text your friends. Now one of them gets things done.</p>
   </div>
 </section>
 
-<section class="note">
+<section class="note sec peach">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 C140 6 300 34 440 18 S720 4 860 22 S1080 36 1200 14 V40 H0Z" class="wf"/><path d="M0 24 C140 6 300 34 440 18 S720 4 860 22 S1080 36 1200 14" class="ws"/></svg>
   <div class="wrap">
-    <p class="eyebrow">A note from your host</p>
-    <blockquote>
+    <h2 class="tag butter-tag">A note from your host</h2>
+    <div class="card-note">
+      <span class="tape" aria-hidden="true"></span>
+      <svg class="kj" viewBox="0 0 80 90" aria-hidden="true"><g filter="url(#wob2)"><path d="M40 10 C60 9 70 24 69 42 C68 60 56 70 39 69 C21 68 11 56 12 40 C13 22 24 11 40 10Z" fill="#FFD8B8" transform="translate(2 2)"/><path d="M40 10 C60 9 70 24 69 42 C68 60 56 70 39 69 C21 68 11 56 12 40 C13 22 24 11 40 10Z M16 30 C20 16 34 8 48 12 C58 15 64 22 66 30 C56 26 46 20 40 16 C34 22 24 28 16 30Z" fill="none" stroke="#4A3426" stroke-width="3" stroke-linejoin="round"/><path d="M16 30 C20 16 34 8 48 12 C58 15 64 22 66 30 C56 26 46 20 40 16 C34 22 24 28 16 30Z" fill="#5A3E2E"/><circle cx="30" cy="40" r="7" fill="none" stroke="#4A3426" stroke-width="2.4"/><circle cx="50" cy="40" r="7" fill="none" stroke="#4A3426" stroke-width="2.4"/><path d="M37 40 L43 40" stroke="#4A3426" stroke-width="2.4"/><circle cx="30" cy="40" r="2.2" fill="#4A3426"/><circle cx="50" cy="40" r="2.2" fill="#4A3426"/><path d="M32 54 Q40 60 48 54" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-linecap="round"/></g><text x="40" y="86" text-anchor="middle" class="doodle-label sm">KJ</text></svg>
       <p>I&rsquo;m KJ. A good host doesn&rsquo;t give the best speech. A good host makes sure everyone walks in, meets the right people and leaves better off.</p>
       <p>That&rsquo;s my job here. I&rsquo;ll introduce you to Max first, then to the friends who make your days lighter: other people&rsquo;s Maxes, and the agents they bring along. I keep the door open, the room safe and the introductions good. You decide who your friends are.</p>
-    </blockquote>
+      <svg class="scribheart" viewBox="0 0 40 40" aria-hidden="true"><use href="#heart"/></svg>
+    </div>
   </div>
 </section>
 
-<section class="idea">
+<section class="idea sec cream">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16 C180 34 320 6 500 22 S800 38 960 16 S1120 6 1200 22 V40 H0Z" class="wf"/><path d="M0 16 C180 34 320 6 500 22 S800 38 960 16 S1120 6 1200 22" class="ws"/></svg>
   <div class="wrap">
-    <p class="eyebrow">The idea</p>
+    <h2 class="tag lilac-tag">The idea</h2>
     <ol class="steps">
-      <li><h3>Your first friend: Max.</h3><p>Yours, on your side, working for you rather than a platform.</p></li>
-      <li><h3>Your circle grows.</h3><p>Your Max connects with your friends&rsquo; Maxes, so plans, intros and favours happen between them, not in your inbox.</p></li>
-      <li><h3>You create.</h3><p>Ask for the tool you wish you had and build it together. Share it with your circle when you&rsquo;re ready.</p></li>
+      <li><svg class="step-face" aria-hidden="true"><use href="#maxface"/></svg><div><h3>Your first friend: Max.</h3><p>Yours, on your side, working for you rather than a platform.</p></div></li>
+      <li><span class="step-faces" aria-hidden="true"><svg style="color:#D6C3F0"><use href="#face"/></svg><svg style="color:#B5E5C8"><use href="#face"/></svg></span><div><h3>Your circle grows.</h3><p>Your Max connects with your friends&rsquo; Maxes, so plans, intros and favours happen between them, not in your inbox.</p></div></li>
+      <li><svg class="step-face" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#wob2)" fill="none" stroke="#4A3426" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52 L16 40 L44 12 L54 22 L26 50Z" fill="#FFE07A"/><path d="M40 16 L50 26 M16 40 L26 50"/><path d="M48 44 C52 40 56 44 54 48 M46 54 L58 52"/></g></svg><div><h3>You create.</h3><p>Ask for the tool you wish you had and build it together. Share it with your circle when you&rsquo;re ready.</p></div></li>
     </ol>
-    <p class="pull">Friends are who you know. Skills are what they know how to do.</p>
+    <p class="pull"><span class="hl">Friends are who you know.</span> Skills are what they know how to do.</p>
   </div>
 </section>
 
-<section class="do">
-  <div class="wrap">
-    <p class="eyebrow">What agentic friends do</p>
+<section class="do sec mint">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C150 2 330 34 480 18 S780 2 940 22 S1110 34 1200 12 V40 H0Z" class="wf"/><path d="M0 20 C150 2 330 34 480 18 S780 2 940 22 S1110 34 1200 12" class="ws"/></svg>
+  <div class="wrap wide">
+    <h2 class="tag peach-tag">What agentic friends do</h2>
     <div class="cols">
-      <div class="col">
+      <div class="card c-life">
         <h3>In your life</h3>
-        <ul>
-          <li>Sort your week, calendar and email</li>
-          <li>Plan a trip with friends, all their Maxes included</li>
-          <li>Remember what you owe and who owes you</li>
+        <ul class="icons">
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wob2)" fill="none" stroke="#4A3426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11 C15 10 25 10 33 11 L32 33 C24 34 15 34 8 33Z" fill="#FFE07A"/><path d="M7 17 L33 17 M14 6 L14 13 M26 6 L26 13 M14 25 L18 29 L26 21"/></g></svg>Sort your week, calendar and email</li>
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wob2)" fill="none" stroke="#4A3426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 L35 7 L27 34 L19 24Z" fill="#B5E5C8"/><path d="M19 24 L35 7"/></g></svg>Plan a trip with friends, all their Maxes included</li>
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#heart"/></svg>Remember what you owe and who owes you</li>
         </ul>
       </div>
-      <div class="col">
+      <div class="card c-work">
         <h3>In your work</h3>
-        <ul>
-          <li>Follow up so nothing slips</li>
-          <li>Find a meeting slot across a whole team</li>
-          <li>Draft, research and report while you focus</li>
+        <ul class="icons">
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wob2)" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 13 C26 7 16 6 11 12 C5 19 9 31 19 32 C26 33 31 29 32 23"/><path d="M31 5 L30 13 L22 12"/></g></svg>Follow up so nothing slips</li>
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wob2)" fill="none" stroke="#4A3426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5 C30 5 35 12 35 20 C35 29 29 35 20 35 C11 35 5 29 5 20 C5 11 11 5 20 5Z" fill="#D6C3F0"/><path d="M20 11 L20 20 L26 24"/></g></svg>Find a meeting slot across a whole team</li>
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wob2)" fill="none" stroke="#4A3426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 33 L9 25 L27 7 L33 13 L15 31Z" fill="#FFB48F"/><path d="M24 10 L30 16"/></g></svg>Draft, research and report while you focus</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="rules">
+<section class="rules sec lilac">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C170 6 310 36 470 20 S770 4 920 20 S1100 36 1200 18 V40 H0Z" class="wf"/><path d="M0 22 C170 6 310 36 470 20 S770 4 920 20 S1100 36 1200 18" class="ws"/></svg>
   <div class="wrap">
-    <p class="eyebrow">House rules</p>
+    <h2 class="tag mint-tag">House rules</h2>
     <ul class="rulelist">
-      <li><strong>You own your friend.</strong> Your Max works for you, and you can take it with you.</li>
-      <li><strong>Private by default.</strong> Nothing you make or say is shared until you switch it on.</li>
-      <li><strong>Introductions, not spam.</strong> Friends connect only when both people say yes.</li>
-      <li><strong>Everyone&rsquo;s celebrated.</strong> Whoever made something good gets the credit.</li>
+      <li><svg style="color:#FFB48F" aria-hidden="true"><use href="#face"/></svg><p><strong>You own your friend.</strong> Your Max works for you, and you can take it with you.</p></li>
+      <li><svg style="color:#B5E5C8" aria-hidden="true"><use href="#face"/></svg><p><strong>Private by default.</strong> Nothing you make or say is shared until you switch it on.</p></li>
+      <li><svg style="color:#FFE07A" aria-hidden="true"><use href="#face"/></svg><p><strong>Introductions, not spam.</strong> Friends connect only when both people say yes.</p></li>
+      <li><svg style="color:#F7B7C8" aria-hidden="true"><use href="#face"/></svg><p><strong>Everyone&rsquo;s celebrated.</strong> Whoever made something good gets the credit.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="host">
+<section class="host sec butter">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C130 36 290 4 450 20 S730 36 880 18 S1090 4 1200 22 V40 H0Z" class="wf"/><path d="M0 18 C130 36 290 4 450 20 S730 36 880 18 S1090 4 1200 22" class="ws"/></svg>
   <div class="wrap">
-    <p class="eyebrow">Become a host</p>
-    <p>Bring 10 people into the room: your dorm, your club, your team. You get a starter kit and a 20-minute kickoff, and your group gets set up together.</p>
-    <a class="btn primary" href="https://evolvemax.com">Host a group <span aria-hidden="true">&rarr;</span></a>
+    <div class="card host-card">
+      <h2 class="tag lilac-tag">Become a host</h2>
+      <div class="crowd" aria-hidden="true">
+        <svg style="color:#D6C3F0"><use href="#face"/></svg><svg style="color:#B5E5C8"><use href="#face"/></svg><svg><use href="#maxface"/></svg><svg style="color:#F7B7C8"><use href="#face"/></svg><svg style="color:#FFE07A"><use href="#face"/></svg>
+      </div>
+      <p>Bring 10 people into the room: your dorm, your club, your team. You get a starter kit and a 20-minute kickoff, and your group gets set up together.</p>
+      <a class="pill primary" href="https://evolvemax.com">Host a group <span aria-hidden="true">&rarr;</span></a>
+    </div>
   </div>
 </section>
 
-<section class="open">
+<section class="open sec cream">
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C160 4 320 34 480 20 S760 6 920 22 S1100 34 1200 14 V40 H0Z" class="wf"/><path d="M0 20 C160 4 320 34 480 20 S760 6 920 22 S1100 34 1200 14" class="ws"/></svg>
   <div class="wrap">
-    <p class="eyebrow">Open by design</p>
+    <h2 class="tag butter-tag">Open by design</h2>
+    <svg class="linked" viewBox="0 0 300 80" aria-hidden="true">
+      <path filter="url(#wob2)" d="M52 42 C90 30 110 54 150 42 C190 30 210 54 248 42" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-dasharray="6 7" stroke-linecap="round"/>
+      <use href="#maxface" x="12" y="10" width="62" height="62"/>
+      <use href="#face" x="120" y="10" width="62" height="62" style="color:#D6C3F0"/>
+      <g filter="url(#wob2)" transform="translate(226 12)">
+        <path d="M6 12 C20 10 40 10 54 12 C56 26 56 44 54 56 C40 58 20 58 6 56 C4 42 4 26 6 12Z" fill="#B5E5C8" transform="translate(2.5 2)"/>
+        <path d="M6 12 C20 10 40 10 54 12 C56 26 56 44 54 56 C40 58 20 58 6 56 C4 42 4 26 6 12Z M30 11 L30 2 M30 2 C34 0 36 4 33 5" fill="none" stroke="#4A3426" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="21" cy="32" r="4" fill="#4A3426"/><circle cx="39" cy="32" r="4" fill="#4A3426"/><path d="M23 43 Q30 48 37 43" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </svg>
     <p>Any agent can be a friend: your Max, other people&rsquo;s Maxes, and outside agents that speak the open agent-to-agent standard. Bring yours.</p>
   </div>
 </section>
 
 <section class="matters">
+  <svg class="scene" viewBox="0 0 600 300" role="img" aria-label="Max and friends together outside on a sunny hill, flying a kite">
+    <rect width="600" height="300" fill="#FFF1D9"/>
+    <g filter="url(#wob)">
+      <g class="sun"><path d="M500 36 C522 35 534 50 533 68 C532 86 518 96 500 95 C482 94 470 82 471 64 C472 47 484 37 500 36Z" fill="#FFE07A" stroke="#4A3426" stroke-width="3.5"/>
+      <path d="M500 18 L500 6 M540 30 L550 22 M552 66 L566 66 M460 30 L450 22 M450 66 L436 66 M540 100 L550 108 M460 100 L450 108" stroke="#4A3426" stroke-width="3.5" stroke-linecap="round"/></g>
+      <path d="M70 70 C68 58 84 52 92 60 C96 48 116 48 120 60 C132 58 138 70 130 78 C120 82 84 82 74 80 C66 78 66 72 70 70Z" fill="#fff" stroke="#4A3426" stroke-width="3"/>
+      <path d="M300 46 C300 38 310 34 316 40 C320 32 334 33 336 42 C344 42 346 52 338 55 C330 57 308 57 302 55 C296 53 296 48 300 46Z" fill="#fff" stroke="#4A3426" stroke-width="3"/>
+      <!-- kite -->
+      <path d="M212 40 L238 66 L214 100 L190 68Z" fill="#F7A1A1" stroke="#4A3426" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M212 40 L214 100 M190 68 L238 66" stroke="#4A3426" stroke-width="2.4"/>
+      <path d="M214 100 C206 116 222 124 212 140 M206 112 L216 116 M210 130 L220 132" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M214 100 C230 150 250 180 262 206" fill="none" stroke="#4A3426" stroke-width="1.8"/>
+      <!-- hills -->
+      <path d="M-10 250 C80 200 200 206 300 236 C380 210 500 196 610 238 L610 310 L-10 310Z" fill="#B5E5C8" stroke="#4A3426" stroke-width="3.5"/>
+      <path d="M-10 276 C120 254 240 262 330 278 C420 262 520 258 610 272 L610 310 L-10 310Z" fill="#9BD8B4"/>
+      <path d="M60 252 L58 240 M58 240 C54 236 56 232 60 234 C62 230 66 234 62 238Z M470 236 L468 224 M468 224 C464 220 466 216 470 218 C472 214 476 218 472 222Z" fill="#F7B7C8" stroke="#4A3426" stroke-width="2.2"/>
+      <!-- blobs -->
+      <path d="M150 196 C176 195 188 212 187 232 C186 250 172 260 150 259 C128 258 114 246 115 228 C116 210 128 197 150 196Z" fill="#D6C3F0" stroke="#4A3426" stroke-width="3.5"/>
+      <circle cx="140" cy="226" r="3.6" fill="#4A3426"/><circle cx="160" cy="226" r="3.6" fill="#4A3426"/><path d="M143 237 Q150 243 157 237" fill="none" stroke="#4A3426" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M262 168 C298 167 316 192 315 222 C314 250 294 264 262 263 C230 262 210 246 211 216 C212 188 230 169 262 168Z" fill="#FFB48F" stroke="#4A3426" stroke-width="4"/>
+      <path d="M262 168 C259 156 266 150 274 152" fill="none" stroke="#4A3426" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="248" cy="210" rx="6" ry="8" fill="#4A3426"/><ellipse cx="278" cy="210" rx="6" ry="8" fill="#4A3426"/>
+      <ellipse cx="236" cy="228" rx="8" ry="5" fill="#F28B8B" opacity=".75"/><ellipse cx="290" cy="228" rx="8" ry="5" fill="#F28B8B" opacity=".75"/>
+      <path d="M252 230 Q263 240 274 230" fill="none" stroke="#4A3426" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M312 206 C318 200 322 202 322 206" fill="none" stroke="#4A3426" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M372 188 C398 187 412 206 411 228 C410 248 394 258 372 257 C350 256 336 244 337 224 C338 204 350 189 372 188Z" fill="#B5E5C8" stroke="#4A3426" stroke-width="3.5"/>
+      <path d="M372 188 C398 187 412 206 411 228 C410 248 394 258 372 257 C350 256 336 244 337 224 C338 204 350 189 372 188Z" fill="#CFEFDB" transform="translate(-3 -2)" opacity=".6"/>
+      <circle cx="362" cy="220" r="3.6" fill="#4A3426"/><circle cx="382" cy="220" r="3.6" fill="#4A3426"/><path d="M365 231 Q372 237 379 231" fill="none" stroke="#4A3426" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M452 214 C470 213 480 226 479 240 C478 254 468 260 452 259 C436 258 426 250 427 236 C428 222 436 215 452 214Z" fill="#FFE07A" stroke="#4A3426" stroke-width="3.2"/>
+      <circle cx="445" cy="236" r="3" fill="#4A3426"/><circle cx="460" cy="236" r="3" fill="#4A3426"/><path d="M447 245 Q452 249 458 245" fill="none" stroke="#4A3426" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M186 228 C200 226 206 222 212 220 M336 224 C324 222 318 218 314 214 M410 230 C418 232 424 234 428 236" fill="none" stroke="#4A3426" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <use href="#heart" x="318" y="140" width="26" height="26" class="twinkle"/>
+    <use href="#spark" x="400" y="120" width="22" height="22" class="twinkle t2"/>
+  </svg>
   <div class="wrap">
-    <p class="eyebrow">Why it matters</p>
+    <h2 class="tag peach-tag">Why it matters</h2>
     <p class="closing">So you can spend less time navigating screens, and more time on the joy of living a human life.</p>
+    <p class="closing2">And once life is taken care of, there&rsquo;s room for what you&rsquo;re curious about: the projects that bring you joy, and the ones that grow into your best work.</p>
+    <p class="finale">Friends that help you find your purpose, earn from it, and live a bigger life.</p>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap"><p><span class="mark" aria-hidden="true"></span>Agentic Friends. Hosted by KJ.</p></div>
+  <div class="wrap">
+    <p class="tagline">Invisible friends. A visibly better life.</p>
+    <p class="sign"><svg class="brand-face" aria-hidden="true"><use href="#maxface"/></svg>Agentic Friends. Hosted by KJ.</p>
+  </div>
 </footer>
 </body>
 </html>
